@@ -1,0 +1,17 @@
+<svg width="180" height="180" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .bg { fill: #4f46e5; }
+    .fg-outline { stroke: #ffffff; }
+    .fg-fill { fill: #ffffff; fill-opacity: 0.15; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #020617; }
+      .fg-outline { stroke: #6366f1; }
+      .fg-fill { fill: #6366f1; fill-opacity: 0.15; }
+    }
+  </style>
+  <rect class="bg" width="24" height="24" rx="5" />
+  <g style="transform: scale(0.64); transform-origin: center">
+    <path class="fg-fill" d="M12 22s8-4 8-10V5l-8-2-8 2v7c0 6 8 10 8 10z" />
+    <path class="fg-outline" d="M12 22s8-4 8-10V5l-8-2-8 2v7c0 6 8 10 8 10z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>
