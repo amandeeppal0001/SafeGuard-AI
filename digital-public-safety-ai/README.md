@@ -1,29 +1,28 @@
 # SafeGuard AI 🛡️
 ### Digital Public Safety & Fraud Intelligence Platform
 
-SafeGuard AI is an advanced, multi-modal digital safety portal designed to protect citizens and empower Law Enforcement Agencies (LEA) against digital arrest scams, spoofing, and counterfeit currency distribution. 
+SafeGuard AI is an advanced digital public safety portal designed to protect citizens and empower Law Enforcement Agencies (LEA) against digital arrest scams, spoofing, and counterfeit currency distribution. 
 
-Through real-time computer vision analysis, multi-modal threat analysis, and an integrated AI fraud knowledge base, SafeGuard AI acts as a digital shield against modern cyber threats.
+By integrating dedicated machine learning classifiers and interactive safety sandboxes, SafeGuard AI provides comprehensive tools to identify, report, and learn about modern digital fraud schemes.
 
 ---
 
 ## 🚀 Key Modules & Features
 
-### 1. 🚨 Digital Arrest Shield (Module: Aditya Raj)
-Designed to analyze psychological hostage situations, fake official calls, and spoofed agency interactions in real-time.
-- **Incoming Call Simulation**: Simulated test environments to educate citizens on scam call flows.
-- **Multi-Modal Threat Analysis**: Evaluates audio tone, text transcripts, and visual indicators.
-- **MHA Emergency Broadcast Integration**: Simulated cellular broadcast routing system to alert local authorities.
-- **Threat Color Alert System**: Instantly visualizes the threat level (Green/Amber/Red) for quick citizen awareness.
+### 1. 🚨 Digital Arrest Detector
+An integrated machine learning classification framework designed to analyze caller behavior, transcripts, and psychological patterns to flag digital arrest threats.
+- **Embedded ML Web App**: Powered by the Streamlit classification application (`https://scam-detector-digital.streamlit.app/`).
+- **Scam Classification**: Classifies text patterns and call transcripts to evaluate risk levels (High/Medium/Low).
+- **Interactive Sandbox**: Provides direct analysis interface inside the portal.
 
-### 2. 💵 Counterfeit Currency Agent (Module: Bhumi)
-A computer vision-assisted verification interface designed to detect Fake Indian Currency Notes (FICN).
+### 2. 💵 Counterfeit Currency Agent
+A computer vision-assisted verification interface designed to scan and detect Fake Indian Currency Notes (FICN).
 - **Mobile Camera Sandbox**: Live camera capturing and sandbox analysis.
 - **Security Checkpoints**: Guides users through verifying security threads, watermarks, microprinting, and paper quality.
 - **Tri-State Verdict System**: Evaluates notes as *Genuine*, *Suspicious*, or *Counterfeit*.
 - **Audit Logging**: Keeps an audit history of scanned notes for verification records.
 
-### 3. 🤖 AI Cyber Fraud Q&A Assistant (Integrated)
+### 3. 🤖 AI Cyber Fraud Q&A Assistant
 An interactive AI knowledge assistant powered by Streamlit (`https://cyber-fraud-ques-ans.streamlit.app/`).
 - **Clean Iframe Embed**: Seamlessly integrated directly into the dashboard interface.
 - **Interactive Queries**: Allows citizens to search safety guidelines, ask legal questions, and get advice on how to respond to fraud.
@@ -36,15 +35,12 @@ An interactive AI knowledge assistant powered by Streamlit (`https://cyber-fraud
 ### Frontend (Next.js Application)
 - **Framework**: Next.js 16.2.6 (App Router, Turbopack)
 - **Styling**: Tailwind CSS v4, Lucide Icons
-- **Real-Time Client**: Socket.io-client
 - **HTTP Client**: Axios
 
 ### Backend (Node/Express Server)
 - **Server Environment**: Express.js with TypeScript
 - **Database**: MongoDB (Mongoose ODM)
-- **Real-Time Engine**: Socket.io
-- **AI Services**: Google Gemini API
-- **Storage Services**: Cloudinary (Image & media uploads)
+- **Storage Services**: Cloudinary (Image & media uploads for counterfeit note analysis)
 
 ---
 
@@ -55,7 +51,7 @@ digital-public-safety-ai/
 ├── app/                      # Next.js pages and layouts
 │   ├── dashboard/            # Authenticated dashboard views
 │   │   ├── counterfeit/      # Counterfeit Scan Page
-│   │   ├── digital-arrest/   # Digital Arrest Shield Page
+│   │   ├── digital-arrest/   # Digital Arrest Detector Page (Streamlit ML App)
 │   │   ├── fraud-assistant/  # Streamlit Q&A Iframe page
 │   │   ├── layout.tsx        # Dashboard sidebar, header, navigation
 │   │   └── page.tsx          # Dashboard home metrics
@@ -65,16 +61,16 @@ digital-public-safety-ai/
 ├── components/               # Core UI components
 │   └── ui/                   # Reusable base elements (Buttons, Inputs, etc.)
 ├── lib/                      # Helper libraries
-│   ├── api.ts                # Axios instance & socket initialization
+│   ├── api.ts                # Axios instance
 │   └── utils.ts              # Tailwind merger utils
 ├── public/                   # Static assets & custom shield favicons
 └── server/                   # Express.js backend folder
     ├── src/                  # Server source files (TypeScript)
     │   ├── config/           # Database configurations
-    │   ├── controllers/      # Route controllers (Auth, Scam, Chat)
+    │   ├── controllers/      # Route controllers (Auth, Counterfeit)
     │   ├── middleware/       # Auth/file upload middleware
     │   ├── models/           # Mongoose Database Schemas
-    │   └── index.ts          # Express entrypoint & Socket.io handler
+    │   └── index.ts          # Express entrypoint
     ├── .env                  # Server environment variables
     └── package.json          # Server script dependencies
 ```
@@ -104,13 +100,10 @@ digital-public-safety-ai/
    JWT_SECRET=your_jwt_signature_secret
    FRONTEND_URL=http://localhost:3000
 
-   # Cloudinary Configuration
+   # Cloudinary Configuration (Used for counterfeit scans)
    CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
    CLOUDINARY_API_KEY=your_cloudinary_api_key
    CLOUDINARY_API_SECRET=your_cloudinary_api_secret
-
-   # Gemini API Key
-   GEMINI_API_KEY=your_gemini_api_key
    ```
 4. Start the backend server:
    * **Development**: `npm run dev`
