@@ -1,11 +1,19 @@
 'use client'
 
 import { useState } from 'react'
-import { Shield, Sparkles, ExternalLink, Loader2 } from 'lucide-react'
+import { Shield, Sparkles, ExternalLink, Loader2, RefreshCw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 export default function DigitalArrestPage() {
   const [loading, setLoading] = useState(true)
+  const [iframeKey, setIframeKey] = useState(0)
+
+  const handleRefresh = () => {
+    setIframeKey((prev) => prev + 1)
+    setLoading(true)
+  }
+
+  const appUrl = 'https://scam-detector-jga6.onrender.com'
 
   return (
     <div className="space-y-6 text-slate-100 flex flex-col h-[calc(100vh-160px)] min-h-[600px]">
@@ -30,16 +38,23 @@ export default function DigitalArrestPage() {
               An advanced Machine Learning system that classifies text and call scripts to identify potential digital arrest scam patterns.
             </p>
           </div>
-          <div>
+          <div className="flex items-center gap-2">
+            <Button
+              onClick={handleRefresh}
+              variant="outline"
+              className="border-slate-850 bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white text-xs font-semibold px-4 py-2 flex items-center gap-2"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>Reload App</span>
+            </Button>
             <a
-              href="https://scam-detector-digital.streamlit.app/"
+              href={appUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block"
             >
               <Button
-                variant="outline"
-                className="border-slate-850 bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white text-xs font-semibold px-4 py-2 flex items-center gap-2"
+                className="bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold px-4 py-2 flex items-center gap-2"
               >
                 <span>Open Web App</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -60,14 +75,16 @@ export default function DigitalArrestPage() {
             <div className="text-center">
               <h3 className="font-bold text-white text-sm">Loading ML Model Sandbox...</h3>
               <p className="text-xs text-slate-500 mt-1">Connecting securely to the digital arrest classification server</p>
+              <p className="text-[10px] text-slate-600 mt-1">Render applications may take a few seconds to spin up.</p>
             </div>
           </div>
         )}
 
         <iframe
-          src="https://scam-detector-digital.streamlit.app/?embed=true"
+          key={iframeKey}
+          src={`${appUrl}/?embed=true`}
           title="Digital Arrest Scam Detector"
-          className="w-full h-full border-none"
+          className="w-full h-full border-none bg-slate-950"
           onLoad={() => setLoading(false)}
           allow="clipboard-write"
           sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
